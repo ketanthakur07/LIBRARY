@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Students - Library</title>
+  <style>
+
+   body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: url("https://wallpaperaccess.com/full/5487841.jpg") no-repeat center center fixed;
+  background-size: 100% 100%;
+}
+
+
+    header {
+      background: #0c2034;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      background: #24405c;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    .container {
+      background: #fcf8f8;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 900px;
+      margin: 20px auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    table th, table td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+
+    table th {
+      background: #2c3e50;
+      color: white;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+    }
+
+    .edit-btn {
+      background: #28a745;
+    }
+
+    .edit-btn:hover {
+      background: #218838;
+    }
+
+    .delete-btn {
+      background: #dc3545;
+    }
+
+    .delete-btn:hover {
+      background: #c82333;
+    }
+
+    form input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    form button {
+      width: 100%;
+      padding: 10px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <header><h1>Student Details</h1></header>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="books.html">Books</a>
+    <a href="members.html">Members</a>
+    <a href="students.html">Students</a>
+    <a href="authors.html">Authors</a>
+    <a href="index.html">Logout</a>
+  </nav>
+
+  <div class="container">
+    <h2>Students List</h2>
+    <table id="studentsTable">
+      <tr>
+        <th>Student Name</th>
+        <th>Roll No</th>
+        <th>Options</th>
+      </tr>
+      <tr>
+        <td>Ravi Kumar</td>
+        <td>101</td>
+        <td>
+          <button class="btn edit-btn" onclick="editStudent(this)">Edit</button>
+          <button class="btn delete-btn" onclick="deleteStudent(this)">Delete</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Priya Sharma</td>
+        <td>102</td>
+        <td>
+          <button class="btn edit-btn" onclick="editStudent(this)">Edit</button>
+          <button class="btn delete-btn" onclick="deleteStudent(this)">Delete</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Kiran Reddy</td>
+        <td>103</td>
+        <td>
+          <button class="btn edit-btn" onclick="editStudent(this)">Edit</button>
+          <button class="btn delete-btn" onclick="deleteStudent(this)">Delete</button>
+        </td>
+      </tr>
+    </table>
+
+    <h2>Add Student</h2>
+    <form id="studentForm" onsubmit="addStudent(event)">
+      <input type="text" id="name" placeholder="Student Name" required>
+      <input type="text" id="roll" placeholder="Roll No" required>
+      <button type="submit">Add Student</button>
+    </form>
+  </div>
+
+  <script>
+    function addStudent(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const roll = document.getElementById("roll").value;
+
+      const table = document.getElementById("studentsTable");
+      const row = table.insertRow(-1);
+
+      row.insertCell(0).innerText = name;
+      row.insertCell(1).innerText = roll;
+
+      const actions = row.insertCell(2);
+      actions.innerHTML = `
+        <button class="btn edit-btn" onclick="editStudent(this)">Edit</button>
+        <button class="btn delete-btn" onclick="deleteStudent(this)">Delete</button>
+      `;
+
+      document.getElementById("studentForm").reset();
+    }
+
+    function deleteStudent(btn) {
+      const row = btn.parentNode.parentNode;
+      row.parentNode.removeChild(row);
+    }
+
+    function editStudent(btn) {
+      const row = btn.parentNode.parentNode;
+      const name = row.cells[0].innerText;
+      const roll = row.cells[1].innerText;
+
+      document.getElementById("name").value = name;
+      document.getElementById("roll").value = roll;
+
+      // Remove the old row
+      row.parentNode.removeChild(row);
+    }
+  </script>
+</body>
+</html>

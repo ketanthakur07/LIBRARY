@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Books - Library</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .container {
+      margin-top: 20px;
+    }
+    .table-section, .form-section {
+  background: white;
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 0 2px 6px rgba(44, 28, 28, 0.1);
+  margin-bottom: 20px;
+  width: 90%;          /* make both equal width */
+  max-width: 900px;    /* limit max size */
+  margin-left: auto;   /* center horizontally */
+  margin-right: auto;  /* center horizontally */
+}
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #2c3e50;
+      color: white;
+    }
+    td button {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+    .delete-btn {
+      background:#e45c4d ;
+      color: white;
+    }
+    .edit-btn {
+      background:#4a9b27 ;
+      color: white;
+    }
+    .delete-btn:hover { background: #e45c4d; }
+    .edit-btn:hover { background: #4a9b27; }
+  </style>
+</head>
+<body>
+  <header><h1>Library Books</h1></header>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="books.html">Books</a>
+    <a href="members.html">Members</a>
+    <a href="students.html">Students</a>
+    <a href="authors.html">Authors</a>
+    <a href="index.html">Logout</a>
+  </nav>
+
+  <div class="container">
+    <!-- Top: Table -->
+    <div class="table-section">
+      <h2>Books List</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Delete</th>
+            <th>Options</th>
+          </tr>
+        </thead>
+        <tbody id="booksTable"></tbody>
+      </table>
+    </div>
+
+    <!-- Bottom: Form -->
+    <div class="form-section">
+      <h2>Add Book</h2>
+      <form id="bookForm">
+        <input type="text" id="bookName" placeholder="Book Name" required><br><br>
+        <input type="text" id="authorName" placeholder="Author" required><br><br>
+        <button type="submit">Add Book</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Preloaded Example Books
+    let books = JSON.parse(localStorage.getItem("books")) || [
+      { name: "The Great Gatsby", author: "F. Scott Fitzgerald" },
+      { name: "To Kill a Mockingbird", author: "Harper Lee" },
+      { name: "1984", author: "George Orwell" }
+    ];
+
+    function renderBooks() {
+      const tableBody = document.getElementById("booksTable");
+      tableBody.innerHTML = "";
+      books.forEach((book, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${book.name}</td>
+          <td>${book.author}</td>
+          <td><button class="delete-btn" onclick="deleteBook(${index})">Delete</button></td>
+          <td>
+            <button class="edit-btn" onclick="editBook(${index})">Edit</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function deleteBook(index) {
+      books.splice(index, 1);
+      localStorage.setItem("books", JSON.stringify(books));
+      renderBooks();
+    }
+
+    function editBook(index) {
+      const newName = prompt("Enter new book name:", books[index].name);
+      const newAuthor = prompt("Enter new author:", books[index].author);
+      if (newName && newAuthor) {
+        books[index].name = newName;
+        books[index].author = newAuthor;
+        localStorage.setItem("books", JSON.stringify(books));
+        renderBooks();
+      }
+    }
+
+    document.getElementById("bookForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("bookName").value;
+      const author = document.getElementById("authorName").value;
+      books.push({ name, author });
+      localStorage.setItem("books", JSON.stringify(books));
+      document.getElementById("bookForm").reset();
+      renderBooks();
+    });
+
+    renderBooks();
+  </script>
+</body>
+</html>

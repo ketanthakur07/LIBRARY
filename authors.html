@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Authors - Library</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 900px;
+      margin: 20px auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    table th, table td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+
+    table th {
+      background: #2c3e50;
+      color: white;
+    }
+
+    form input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    form button {
+      width: 100%;
+      padding: 10px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <header><h1>Book Authors</h1></header>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="books.html">Books</a>
+    <a href="members.html">Members</a>
+    <a href="students.html">Students</a>
+    <a href="authors.html">Authors</a>
+    <a href="index.html">Logout</a>
+  </nav>
+
+  <div class="container">
+    <h2>Authors List</h2>
+    <table>
+      <tr>
+        <th>Author Name</th>
+        <th>Country</th>
+        <th>Famous Book</th>
+      </tr>
+      <tr>
+        <td>J.K. Rowling</td>
+        <td>United Kingdom</td>
+        <td>Harry Potter Series</td>
+      </tr>
+      <tr>
+        <td>Chetan Bhagat</td>
+        <td>India</td>
+        <td>Five Point Someone</td>
+      </tr>
+      <tr>
+        <td>R.K. Narayan</td>
+        <td>India</td>
+        <td>Malgudi Days</td>
+      </tr>
+    </table>
+
+    <h2>Add Author</h2>
+    <form>
+      <input type="text" placeholder="Author Name" required>
+      <input type="text" placeholder="Country" required>
+      <input type="text" placeholder="Famous Book" required>
+      <button type="submit">Add Author</button>
+    </form>
+  </div>
+</body>
+</html>
